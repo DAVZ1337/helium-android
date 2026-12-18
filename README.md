@@ -56,12 +56,15 @@ Queremos que se pueda auditar todo, así que el código está así:
 Lo que **no** está copiado dentro, dicho claramente:
 
 - **[tennessine](https://github.com/zakius/tennessine)** `v159.0.8154.58-1000499565`
-  (commit `4213a79…`) y **[uBlock Origin](https://github.com/imputnet/uBlock)**
-  `1.77.4-5`: son la base del navegador y su bloqueador. Su copia a
-  `upstream/` está preparada y medida, pendiente de un paso de confirmación
-  descrito en `upstream/README.md`; mientras tanto su código completo está
-  en sus repos, en esos commits exactos. El build descarga el APK base de
-  tennessine y verifica su SHA-256.
+  (commit `4213a79…`): es la base del navegador. Su copia a `upstream/`
+  está autorizada por el propietario y medida, pendiente de un paso de
+  confirmación descrito en `upstream/README.md`; mientras tanto su código
+  completo está en su repo, en ese commit exacto. El build descarga el APK
+  base de tennessine y verifica su SHA-256.
+- **[uBlock Origin](https://github.com/imputnet/uBlock)** `1.77.4-5`: va
+  **preinstalado/integrado en el APK**, pero su código no se copia a este
+  repo por decisión expresa del propietario; su fuente oficial es el enlace
+  anterior.
 - **Chromium** `159.0.8154.58`: el motor. Su árbol completo ocupa decenas
   de GB y no cabe en un repositorio normal de GitHub. No fingimos que está
   dentro: `docs/SOURCE.md` da el tag exacto y cómo obtenerlo, y

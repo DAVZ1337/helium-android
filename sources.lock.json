@@ -51,7 +51,7 @@
       "repository": "https://github.com/zakius/tennessine",
       "role": "Chromium for Android build carrying Helium's cross-platform core, uBlock Origin and extension support. Downloaded and hash-verified during the build; not vendored in this repository.",
       "vendored": false,
-      "vendoring_pending": "Clone measured at 188 files / 1287004 bytes (without its helium and dubna submodules). Copy into upstream/tennessine pending owner confirmation after an execution-risk check flagged the cloned content. Submodules helium and dubna must be vendored too for a complete copy."
+      "vendoring_pending": "Owner authorized copying all browser code except uBlock, but the cloned tennessine tree again failed an execution-risk check in the build environment; copy pending explicit confirmation after that warning. Submodules: dubna f257adca1c564c78c9ca26f1c063a10e8255e7e0, helium 42bc6558925c5c9a07b01437bbdd6c7e577680b2 (Chromium 159.0.8154.58 tag line)."
     },
     "ublock_origin": {
       "license": "GPL-3.0",
@@ -60,7 +60,9 @@
       "pinned_release": "1.77.4-5",
       "pinned_zip_sha256": "68c7014112b227071e2c754e3fe840d6f6c224b487584227abd6e2a4aba749da",
       "vendored": false,
-      "vendoring_pending": "Must be vendored at tag 1.77.4-5 (not main). A main clone measured 1065 files / 13647387 bytes. Copy pending owner confirmation after an execution-risk check flagged the cloned content."
+      "not_copied_by_owner_decision": true,
+      "preinstalled_in_apk": true,
+      "preinstalled_verification": "Verified 2026-12-18 without executing the APK: assets/resources.pak inside Helium-Android-arm64.apk contains uBlock Origin internal strings; version pinned by Helium deps.ini at 1.77.4-5. Source code intentionally not copied into this repository by owner decision; official source: https://github.com/imputnet/uBlock"
     }
   }
 }

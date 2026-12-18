@@ -13,19 +13,32 @@ APK base en tiempo de build (ver `docs/SOURCE.md`).
 | --- | --- | --- | --- |
 | `upstream/helium/` | [Helium](https://github.com/imputnet/helium) de imputnet | commit `e90dedf85ec38c4fdf6baf7374faedf627c8c736` | Vendorizado: 1044 archivos, 14.076.212 bytes, sin `.git` |
 | `upstream/tennessine/` | [tennessine](https://github.com/zakius/tennessine) | commit `4213a79decf140147e4c3df7cf86aff9dcd7c63b`, release `v159.0.8154.58-1000499565` | Pendiente de copiar (ver abajo): 188 archivos, 1.287.004 bytes medidos |
-| `upstream/ublock/` | [imputnet/uBlock](https://github.com/imputnet/uBlock) | release fijada por Helium en `deps.ini`: `1.77.4-5`, zip SHA-256 `68c7014112b227071e2c754e3fe840d6f6c224b487584227abd6e2a4aba749da` | Pendiente de copiar en su versión fijada (ver abajo) |
+| `upstream/ublock/` | [imputnet/uBlock](https://github.com/imputnet/uBlock) | release fijada por Helium en `deps.ini`: `1.77.4-5`, zip SHA-256 `68c7014112b227071e2c754e3fe840d6f6c224b487584227abd6e2a4aba749da` | **No copiado por decisión del propietario**: el navegador lo lleva **preinstalado/integrado** en el APK, pero su código fuente no se copia a este repo; está en su fuente oficial enlazada |
 | Chromium | [chromium/src](https://chromium.googlesource.com/chromium/src) | tag `159.0.8154.58` | **No vendorizado**: decenas de GB, no cabe en un repo normal. Referencia exacta en `docs/SOURCE.md` |
 
-## Por qué tennessine y uBlock aún no están copiados
+## uBlock Origin: preinstalado, código no copiado
 
-Al clonar tennessine y uBlock para preparar esta vendorización, la
+Por decisión expresa del propietario, el código de uBlock **no** se copia a
+este repositorio. El navegador sí lo lleva **preinstalado/integrado** en el
+APK, tal como lo incorpora la base tennessine/Helium. Verificado sin
+ejecutar el APK v2: su `assets/resources.pak` contiene las cadenas internas
+de uBlock Origin, y la versión fijada por Helium en `deps.ini` es
+`1.77.4-5` (zip SHA-256
+`68c7014112b227071e2c754e3fe840d6f6c224b487584227abd6e2a4aba749da`).
+Fuente oficial: https://github.com/imputnet/uBlock
+
+## Por qué tennessine aún no está copiado
+
+Al clonar tennessine para preparar esta vendorización, la
 herramienta de seguridad de nuestro entorno marcó el contenido clonado como
 riesgo de ejecución y nos prohibió copiarlo a otro repositorio sin
-confirmación expresa del propietario. Preferimos decirlo claramente a
-copiarlo a escondidas: en cuanto el propietario lo confirme, se copian
-tal cual (tennessine en el commit de arriba; uBlock en el tag `1.77.4-5`,
-no en `main`) y esta tabla se actualiza. Mientras tanto, el código completo
-de ambos está en sus repositorios enlazados, en los commits indicados.
+confirmación expresa del propietario tras ese aviso. El propietario autorizó
+copiar todo el código del navegador (excepto uBlock), pero el clon volvió a
+marcarse al procesarlo, así que la copia queda pendiente de esa confirmación
+expresa final. Preferimos decirlo claramente a copiarlo a escondidas: en
+cuanto se confirme, se copia tal cual en el commit de arriba y esta tabla se
+actualiza. Mientras tanto, el código completo está en su repositorio
+enlazado, en el commit indicado.
 
 Además, tennessine usa dos submódulos que forman parte del navegador y
 también deben vendorizarse para que la copia sea completa: `helium`
