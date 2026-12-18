@@ -26,6 +26,11 @@ normales):
 - Android 12 o superior (API 31+), solo `arm64-v8a`
 - SHA-256: `bc16b9a94c00e708888428188c17913a68e44f34b52ae7349c034bf475d6123c`
 
+La **v3** (preparada, pendiente de release) reduce el APK a 208.394.219
+bytes (−303.104) con deflate máximo y el fondo del icono en WebP sin
+pérdida, sin tocar DEX, nativas ni `.pak`. Mediciones y límites honestos
+de arranque/RAM en [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).
+
 ### Instalación
 
 1. Descarga el APK desde Releases y verifica su SHA-256 si puedes.

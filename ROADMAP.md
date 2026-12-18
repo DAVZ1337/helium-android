@@ -2,6 +2,8 @@
 
 ## Velocidad de carga y arranque
 
+Mediciones v2→v3 y qué no se puede tocar sin recompilar: `docs/PERFORMANCE.md`.
+
 En esta adaptación no recompilamos Chromium, así que no hay un ajuste de
 recursos/configuración seguro que acelere de verdad el motor sin tocar DEX
 o nativas. Antes de optimizar, medir:

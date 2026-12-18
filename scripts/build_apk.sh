@@ -25,7 +25,7 @@ cd "$ROOT"
 BASE_URL="https://github.com/zakius/tennessine/releases/download/v159.0.8154.58-1000499565/tennessine-159.0.8154.58-1000499565-arm64.apk"
 BASE_SHA256="a8ce7132e70eb318b58f4f2c93e7d40224519bdba1e01e54f67bd2c959578299"
 BASE_VERSION_CODE=1000499565
-NEW_VERSION_CODE=1000499566
+NEW_VERSION_CODE=1000499567
 
 : "${APKTOOL_JAR:?Set APKTOOL_JAR to the Apktool jar path}"
 : "${ANDROID_BUILD_TOOLS:?Set ANDROID_BUILD_TOOLS to the Android build-tools directory}"
@@ -70,7 +70,14 @@ zin = zipfile.ZipFile("build/helium-unsigned.apk")
 with zipfile.ZipFile("build/helium-restored-manifest.apk", "w", zipfile.ZIP_DEFLATED) as zout:
     for item in zin.infolist():
         data = bytes(manifest) if item.filename == "AndroidManifest.xml" else zin.read(item.filename)
-        zout.writestr(item, data, compress_type=item.compress_type)
+        # v3: maximum deflate for entries that are already compressed.
+        # Native libraries are extracted at install (extractNativeLibs=true),
+        # so stronger compression only shrinks the download, never runtime.
+        # Stored entries stay stored: resources.arsc, DEX, .pak and icudtl
+        # are memory-mapped from the APK and must not be compressed.
+        level = 9 if item.compress_type == zipfile.ZIP_DEFLATED else None
+        zout.writestr(item, data, compress_type=item.compress_type,
+                      compresslevel=level)
 PY
 
 "$ANDROID_BUILD_TOOLS/zipalign" -f -P 16 4 \

@@ -1,5 +1,15 @@
 # Changelog
 
+## v3 — 2026-12-18
+
+- Tamaño: deflate nivel 9 al reempaquetar las entradas ya comprimidas y
+  fondo del icono adaptativo en WebP sin pérdida. APK 208.697.323 →
+  208.394.219 bytes (−303.104, −0,15 %). DEX, nativas y `.pak` idénticos
+  a la base; lo almacenado sin comprimir (mmap) no se toca para no
+  empeorar arranque ni RAM. Mediciones en `docs/PERFORMANCE.md`.
+- `versionCode` 1000499566 → 1000499567, mismo paquete y misma firma.
+- SHA-256: `6f2d088279809928fb64d0b5e44fa3991f4e4cfb9c86444d486ec9a056352818`.
+
 ## v2 — 2026-12-18
 
 - Icono corregido en el launcher: la v1 dejaba intacto el alias de icono

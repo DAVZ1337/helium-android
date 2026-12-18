@@ -102,8 +102,13 @@ def save_full_icon(target: Path):
 
 
 def save_background(target: Path):
-    """Full-bleed Helium-blue adaptive-icon background layer."""
-    save_webp(Image.new("RGBA", target_size(target), HELIUM_BLUE), target)
+    """Full-bleed Helium-blue adaptive-icon background layer.
+
+    A solid colour compresses far better as lossless WebP than as lossy
+    q95, and lossless keeps the exact Helium blue (v3 size optimisation).
+    """
+    image = Image.new("RGBA", target_size(target), HELIUM_BLUE)
+    image.save(target, "WEBP", lossless=True, method=6)
 
 
 def save_foreground(target: Path):
