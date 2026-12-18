@@ -1,0 +1,12 @@
+--- a/ui/views/controls/button/md_text_button.cc
++++ b/ui/views/controls/button/md_text_button.cc
+@@ -234,6 +234,9 @@ gfx::Insets MdTextButton::CalculateDefau
+   CHECK_EQ(target_height, label_height + top_padding + bottom_padding,
+            base::NotFatalUntil::M163);
+ 
++  --top_padding;
++  --bottom_padding;
++
+   // TODO(estade): can we get rid of the platform style border hoopla if
+   // we apply the MD treatment to all buttons, even GTK buttons?
+   int right_padding = LayoutProvider::Get()->GetDistanceMetric(
