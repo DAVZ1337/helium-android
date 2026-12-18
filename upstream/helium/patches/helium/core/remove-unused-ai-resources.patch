@@ -1,0 +1,62 @@
+--- a/chrome/browser/extensions/component_loader.cc
++++ b/chrome/browser/extensions/component_loader.cc
+@@ -840,11 +840,6 @@ void ComponentLoader::AddDefaultComponen
+ #endif  // BUILDFLAG(IS_CHROMEOS)
+   }
+ 
+-  AddAimEligibilityExtension();
+-  AddNewTabPageExtension();
+-  AddGlicExtension();
+-  AddContextualTasksExtension();
+-
+ // http://crbug.com/41070702
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && !BUILDFLAG(IS_CHROMEOS)
+   AddNetworkSpeechSynthesisExtension();
+--- a/ui/webui/resources/BUILD.gn
++++ b/ui/webui/resources/BUILD.gn
+@@ -110,12 +110,19 @@ generate_grd("build_grd") {
+     ]
+     grdp_files += [
+       "$root_gen_dir/ui/webui/resources/cr_components/color_change_listener/resources.grdp",
+-      "$target_gen_dir/cr_components/composebox/resources.grdp",
+       "$target_gen_dir/cr_components/help_bubble/resources.grdp",
+       "$target_gen_dir/cr_components/localized_link/resources.grdp",
+       "$target_gen_dir/cr_components/search/resources.grdp",
+       "$target_gen_dir/cr_components/searchbox/icons/resources.grdp",
+     ]
++    if (optimize_webui) {
++      public_deps += [ ":helium_composebox_grdp" ]
++      grdp_files +=
++          [ "$target_gen_dir/cr_components/composebox/helium_resources.grdp" ]
++    } else {
++      grdp_files +=
++          [ "$target_gen_dir/cr_components/composebox/resources.grdp" ]
++    }
+     if (is_chrome_branded) {
+       public_deps += [
+         "cr_components/searchbox/icons:chrome_branded_build_grdp",
+@@ -157,6 +164,24 @@ if (is_chromeos) {
+   }
+ }
+ 
++if (optimize_webui && !is_ios) {
++  # Bundled pages carry their own copy of the composebox, and only load its
++  # mojo bindings from the shared resources.
++  generate_grd("helium_composebox_grdp") {
++    grd_prefix = "cr_components_composebox"
++    out_grd = "$target_gen_dir/cr_components/composebox/helium_resources.grdp"
++    input_files = [
++      "composebox.mojom-webui.js",
++      "composebox_query.mojom-webui.js",
++    ]
++    input_files_base_dir =
++        rebase_path("$target_gen_dir/cr_components/composebox/minified",
++                    root_build_dir)
++    resource_path_prefix = "cr_components/composebox"
++    deps = [ "cr_components/composebox:build_grdp" ]
++  }
++}
++
+ grit("resources") {
+   enable_input_discovery_for_gn_analyze = false
+   source = "$target_gen_dir/webui_resources.grd"
