@@ -1,0 +1,23 @@
+Helium para Android — adaptación comunitaria
+============================================
+
+Este proyecto es una adaptación comunitaria para Android. No es una versión
+oficial de imputnet y no debe presentarse como tal.
+
+Créditos y licencias
+--------------------
+- Helium (imputnet): https://github.com/imputnet/helium — GPL-3.0.
+  Identidad, icono, nombre y textos de bienvenida.
+- tennessine (zakius): https://github.com/zakius/tennessine — GPL-3.0.
+  Chromium para Android con el núcleo multiplataforma de Helium; base
+  compilada adaptada por este proyecto (release y hash fijados en
+  sources.lock.json).
+- uBlock Origin (imputnet fork): https://github.com/imputnet/uBlock —
+  GPL-3.0. Integrado en el APK base.
+- Chromium: https://chromium.googlesource.com/chromium/src — licencias
+  BSD-style y otras según componente. Motor del navegador dentro del APK.
+
+El texto completo de la GPL-3.0 está en LICENSE. El código fuente de cada
+componente upstream está disponible en los repositorios enlazados; las
+modificaciones de esta adaptación son las descritas en README.md,
+docs/BUILD-RECORD.md y scripts/adapt_helium.py.

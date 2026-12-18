@@ -1,0 +1,22 @@
+# Build outputs and downloaded binaries
+/build/
+/dist/
+/tools/
+*.apk
+*.aab
+
+# Signing material — never commit
+*.keystore
+*.jks
+*password*.txt
+keystore.properties
+local.properties
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
