@@ -1,0 +1,39 @@
+name: Publish v2 release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download signed APK parts
+        run: |
+          curl -fL "https://muse.ai/files/1567871383072504/1169961525767815/phdulvkxzpnwtgt9bf20wlmx/Helium-Android-arm64.apk.part-00" -o part-00
+          curl -fL "https://muse.ai/files/1567871383072504/1403761065023386/r6nza6eg7k0f8etwgoyl59kw/Helium-Android-arm64.apk.part-01" -o part-01
+          curl -fL "https://muse.ai/files/1567871383072504/1201187072421750/00wdqgp4qnwpdd881b94ct9w/Helium-Android-arm64.apk.part-02" -o part-02
+
+      - name: Reassemble and verify APK
+        run: |
+          echo "fcec2cc25c4dd3dedcfe0d5676705ea496cd3af12d85c1875d4e10a996484bfe  part-00" | sha256sum -c -
+          echo "286ce829bb799d0bb06b9cbc3c883dde93a759df88e81ec8b9dd5340cc5e75ee  part-01" | sha256sum -c -
+          echo "920182f0cf39eb77fbbe35f750c0af528f3ba760f6a3663a3a0435801788449e  part-02" | sha256sum -c -
+          cat part-00 part-01 part-02 > Helium-Android-arm64.apk
+          echo "bc16b9a94c00e708888428188c17913a68e44f34b52ae7349c034bf475d6123c  Helium-Android-arm64.apk" | sha256sum -c -
+          ls -lh Helium-Android-arm64.apk
+
+      - name: Create or update v2 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v2 >/dev/null 2>&1; then
+            gh release upload v2 Helium-Android-arm64.apk --clobber
+            gh release edit v2 --title "Helium para Android v2" --notes-file docs/RELEASE-NOTES-v2.md --draft=false
+          else
+            gh release create v2 Helium-Android-arm64.apk --title "Helium para Android v2" --notes-file docs/RELEASE-NOTES-v2.md
+          fi
