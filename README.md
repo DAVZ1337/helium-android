@@ -39,36 +39,39 @@ normales):
    otra firma: habría que desinstalarlo antes, perdiendo sus datos locales
    si no tienes copia.
 
-## Qué código hay en este repo y qué se descarga al compilar
+## Qué código hay en este repo y qué no cabe
 
-Este repositorio contiene **todo nuestro código de adaptación y build**:
+Queremos que se pueda auditar todo, así que el código está así:
 
 | Ruta | Contenido |
 | --- | --- |
-| `scripts/adapt_helium.py` | Adaptación de recursos: nombre Helium en todos los idiomas, bienvenida, icono adaptativo/redondo/monocromo y alias de launcher, textos «versión para Android» |
-| `scripts/build_apk.sh` | Build reproducible completo: descarga y verifica la base, decodifica, adapta, reconstruye, restaura manifiesto, alinea y firma |
+| `scripts/adapt_helium.py` | Nuestra adaptación de recursos: nombre Helium, bienvenida, icono y alias de launcher, textos «versión para Android» |
+| `scripts/build_apk.sh` | Build reproducible: descarga y verifica la base, decodifica, adapta, reconstruye, restaura manifiesto, alinea y firma |
 | `.github/workflows/android.yml` | GitHub Actions: build en push/PR/manual y release en tags `v*` |
-| `assets/helium-icon.png` | Icono oficial de Helium usado en la adaptación |
-| `sources.lock.json` | Fuentes upstream fijadas con commits, releases y hashes exactos |
-| `docs/` | Registro de build, notas de release y roadmap |
+| `upstream/helium/` | **Copia literal de [Helium](https://github.com/imputnet/helium)** (commit `e90dedf…`, 1044 archivos) con su licencia |
+| `upstream/README.md` | Procedencia de cada fuente upstream y estado de la vendorización |
+| `docs/SOURCE.md` | Procedencia completa capa a capa, con commits/tags exactos |
+| `sources.lock.json` | Fuentes fijadas con commits, releases y hashes |
 
-Lo que **no** está vendorizado aquí, y se descarga durante el build con
-hash verificado, es el código upstream:
+Lo que **no** está copiado dentro, dicho claramente:
 
-- **[tennessine](https://github.com/zakius/tennessine)** `v159.0.8154.58-1000499565`:
-  Chromium para Android con el núcleo multiplataforma de Helium, uBlock
-  Origin integrado y extensiones. Es la base compilada que adaptamos; su
-  código fuente completo está en su repo.
-- **[Helium](https://github.com/imputnet/helium)**: proyecto upstream de
-  escritorio del que tomamos identidad, icono y textos.
-- **Chromium** `159.0.8154.58`: el motor dentro del APK. Su árbol completo
-  ocupa decenas de GB, por eso no se copia en este repo; las referencias
-  exactas están en `sources.lock.json`.
+- **[tennessine](https://github.com/zakius/tennessine)** `v159.0.8154.58-1000499565`
+  (commit `4213a79…`) y **[uBlock Origin](https://github.com/imputnet/uBlock)**
+  `1.77.4-5`: son la base del navegador y su bloqueador. Su copia a
+  `upstream/` está preparada y medida, pendiente de un paso de confirmación
+  descrito en `upstream/README.md`; mientras tanto su código completo está
+  en sus repos, en esos commits exactos. El build descarga el APK base de
+  tennessine y verifica su SHA-256.
+- **Chromium** `159.0.8154.58`: el motor. Su árbol completo ocupa decenas
+  de GB y no cabe en un repositorio normal de GitHub. No fingimos que está
+  dentro: `docs/SOURCE.md` da el tag exacto y cómo obtenerlo, y
+  `.gitmodules` solo declara el puntero.
 
 No modificamos el motor Chromium: `classes.dex`, `classes2.dex` y las
 librerías nativas del APK final son byte a byte idénticos a la base. Solo
 cambian recursos Android (nombre, textos, iconos) y el `versionCode` del
-manifiesto.
+manifiesto. Y sigue siendo una **adaptación comunitaria, no oficial de
+imputnet**.
 
 ## Compilar
 

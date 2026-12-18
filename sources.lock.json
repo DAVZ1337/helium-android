@@ -1,1 +1,66 @@
-{"adaptation_version":"v2","apk":{"abi":"arm64-v8a","file":"Helium-Android-arm64.apk","min_sdk":31,"package":"io.github.zakius.tennessine","sha256":"bc16b9a94c00e708888428188c17913a68e44f34b52ae7349c034bf475d6123c","signing_certificate_sha256":"c1f5b36816a4457832ca1dc30dad1cafedcd2319754745715b07eccfbcd5f48d","size_bytes":208697323,"target_sdk":37,"version_code":1000499566,"version_name":"159.0.8154.58"},"tools":{"android_build_tools":"36.1 (local) / latest preinstalled (CI)","apktool":{"jar_sha256":"dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423","version":"3.0.3"},"jdk":"Temurin 17"},"upstream":{"chromium":{"license":"BSD-style (see upstream)","repository":"https://chromium.googlesource.com/chromium/src","role":"Browser engine inside the base APK. Not vendored here: the full Chromium tree is tens of gigabytes.","version":"159.0.8154.58"},"helium":{"chromium_version_in_repo":"159.0.8154.112","commit_consulted":"e90dedf85ec38c4fdf6baf7374faedf627c8c736","license":"GPL-3.0","repository":"https://github.com/imputnet/helium","role":"Upstream Helium project: identity, icon (assets/helium-icon.png), naming and welcome texts. Desktop-only patches; no Android UI upstream."},"tennessine":{"asset":"tennessine-159.0.8154.58-1000499565-arm64.apk","asset_sha256":"a8ce7132e70eb318b58f4f2c93e7d40224519bdba1e01e54f67bd2c959578299","asset_url":"https://github.com/zakius/tennessine/releases/download/v159.0.8154.58-1000499565/tennessine-159.0.8154.58-1000499565-arm64.apk","commit":"4213a79decf140147e4c3df7cf86aff9dcd7c63b","license":"GPL-3.0","release":"v159.0.8154.58-1000499565","repository":"https://github.com/zakius/tennessine","role":"Chromium for Android build carrying Helium's cross-platform core, uBlock Origin and extension support. Downloaded and hash-verified during the build; not vendored in this repository."},"ublock_origin":{"license":"GPL-3.0","repository":"https://github.com/imputnet/uBlock","role":"Built into the base APK by tennessine as Helium builds it."}}}
+{
+  "adaptation_version": "v2",
+  "apk": {
+    "abi": "arm64-v8a",
+    "file": "Helium-Android-arm64.apk",
+    "min_sdk": 31,
+    "package": "io.github.zakius.tennessine",
+    "sha256": "bc16b9a94c00e708888428188c17913a68e44f34b52ae7349c034bf475d6123c",
+    "signing_certificate_sha256": "c1f5b36816a4457832ca1dc30dad1cafedcd2319754745715b07eccfbcd5f48d",
+    "size_bytes": 208697323,
+    "target_sdk": 37,
+    "version_code": 1000499566,
+    "version_name": "159.0.8154.58"
+  },
+  "tools": {
+    "android_build_tools": "36.1 (local) / latest preinstalled (CI)",
+    "apktool": {
+      "jar_sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+      "version": "3.0.3"
+    },
+    "jdk": "Temurin 17"
+  },
+  "upstream": {
+    "chromium": {
+      "license": "BSD-style (see upstream)",
+      "repository": "https://chromium.googlesource.com/chromium/src",
+      "role": "Browser engine inside the base APK. Not vendored here: the full Chromium tree is tens of gigabytes.",
+      "version": "159.0.8154.58",
+      "tag": "159.0.8154.58",
+      "vendored": false,
+      "vendoring_note": "Full Chromium tree is tens of GB and does not fit a normal GitHub repo. Exact reproducible reference: tag 159.0.8154.58 of chromium/src; see docs/SOURCE.md. .gitmodules only declares a pointer; no gitlink exists yet."
+    },
+    "helium": {
+      "chromium_version_in_repo": "159.0.8154.112",
+      "commit_consulted": "e90dedf85ec38c4fdf6baf7374faedf627c8c736",
+      "license": "GPL-3.0",
+      "repository": "https://github.com/imputnet/helium",
+      "role": "Upstream Helium project: identity, icon (assets/helium-icon.png), naming and welcome texts. Desktop-only patches; no Android UI upstream.",
+      "vendored_path": "upstream/helium",
+      "vendored_commit": "e90dedf85ec38c4fdf6baf7374faedf627c8c736",
+      "vendored_files": 1044,
+      "vendored_bytes": 14076212
+    },
+    "tennessine": {
+      "asset": "tennessine-159.0.8154.58-1000499565-arm64.apk",
+      "asset_sha256": "a8ce7132e70eb318b58f4f2c93e7d40224519bdba1e01e54f67bd2c959578299",
+      "asset_url": "https://github.com/zakius/tennessine/releases/download/v159.0.8154.58-1000499565/tennessine-159.0.8154.58-1000499565-arm64.apk",
+      "commit": "4213a79decf140147e4c3df7cf86aff9dcd7c63b",
+      "license": "GPL-3.0",
+      "release": "v159.0.8154.58-1000499565",
+      "repository": "https://github.com/zakius/tennessine",
+      "role": "Chromium for Android build carrying Helium's cross-platform core, uBlock Origin and extension support. Downloaded and hash-verified during the build; not vendored in this repository.",
+      "vendored": false,
+      "vendoring_pending": "Clone measured at 188 files / 1287004 bytes (without its helium and dubna submodules). Copy into upstream/tennessine pending owner confirmation after an execution-risk check flagged the cloned content. Submodules helium and dubna must be vendored too for a complete copy."
+    },
+    "ublock_origin": {
+      "license": "GPL-3.0",
+      "repository": "https://github.com/imputnet/uBlock",
+      "role": "Built into the base APK by tennessine as Helium builds it.",
+      "pinned_release": "1.77.4-5",
+      "pinned_zip_sha256": "68c7014112b227071e2c754e3fe840d6f6c224b487584227abd6e2a4aba749da",
+      "vendored": false,
+      "vendoring_pending": "Must be vendored at tag 1.77.4-5 (not main). A main clone measured 1065 files / 13647387 bytes. Copy pending owner confirmation after an execution-risk check flagged the cloned content."
+    }
+  }
+}
